@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+node_modules/
+dist/
+*.log
+.DS_Store
+__screenshots__/
+.vitest-attachments/
+runner/evidence/
+e1/generated/
+e1/certs/
+e1/.env
+e1/out/

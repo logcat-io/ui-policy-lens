@@ -1,0 +1,44 @@
+/* docs의 디자이너 final/style.css에서 예시 서비스에 필요한 규칙만 옮겼다. 원시 값은 tokens.css에만 둔다. */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: var(--w-regular) var(--t-md) / var(--lh) var(--font); word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; caret-color: var(--accent); }
+::selection { background: var(--ink); color: var(--bg); }
+a { color: inherit; text-underline-offset: var(--s-1); }
+:focus-visible { outline: var(--b-3) solid var(--accent); outline-offset: var(--b-2); }
+h1, h2, h3 { margin: 0; line-height: var(--lh-tight); text-wrap: balance; }
+h1 { font-size: var(--t-xl); }
+h2 { font-size: var(--t-lg); }
+h3 { font-size: var(--t-md); }
+p { margin: 0; }
+.ico { width: var(--ico); height: var(--ico); flex: none; }
+button { font: var(--w-bold) var(--t-sm) var(--font); min-height: var(--hit); padding: 0 var(--s-3); display: inline-flex; align-items: center; border: var(--b-1) solid var(--ink); border-radius: var(--r); background: transparent; color: inherit; cursor: pointer; }
+button:hover { background: var(--ink); color: var(--bg); }
+button:disabled { border-style: dashed; cursor: default; color: var(--dim); background: transparent; }
+
+.svcpage { max-width: var(--w-read); margin: var(--s-4) auto; padding: 0 var(--s-4); }
+.pick { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0; }
+.pick [aria-current] { background: var(--ink); color: var(--bg); }
+
+.svc { display: grid; grid-template-rows: auto auto 1fr; gap: var(--s-2); padding: var(--s-3); background: var(--panel); }
+.svc > header { display: flex; justify-content: space-between; gap: var(--s-2); font-size: var(--t-lg); }
+.strip .hint { font-weight: var(--w-regular); }
+.strips { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-2); }
+.strips > :only-child { grid-column: 1 / -1; }
+.strip { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-2) var(--s-3); min-height: var(--s-7); border: var(--b-2) solid var(--ink); font-weight: var(--w-bold); }
+.strip.ad { border: var(--b-1) solid var(--line); background: var(--bg); }
+.strip.none { border: var(--b-1) solid var(--line); color: var(--dim); font-weight: var(--w-regular); }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.slot { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-2); border: var(--b-2) solid var(--ink); font-size: var(--t-sm); }
+.slot h3 { font-size: var(--t-lg); }
+.slot.locked { border: var(--b-2) dashed var(--dim); color: var(--dim); align-items: center; text-align: center; }
+.slot.locked .ico { width: var(--s-7); height: var(--s-7); margin: auto 0; }
+.slot .media { flex: 1; display: grid; place-content: center; background: var(--ink); color: var(--panel); min-height: var(--s-7); }
+.slot .media .ico { width: var(--ico-lg); height: var(--ico-lg); }
+
+:root[data-capture] body { background: var(--panel); }
+:root[data-capture] .svcpage { max-width: none; margin: 0; padding: 0; }
+:root[data-capture] .svc { height: 100vh; overflow: hidden; }
+
+@media (max-width: 900px) {
+  :root:not([data-capture]) .slots { grid-template-columns: minmax(0, 1fr); }
+  :root:not([data-capture]) .strips { grid-template-columns: minmax(0, 1fr); }
+}

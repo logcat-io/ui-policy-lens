@@ -1,0 +1,10 @@
+/* 모든 원시 값은 이 파일에만 둔다 */
+:root{color-scheme:light;--bg:#f4f5f6;--panel:#ffffff;--ink:#17191c;--dim:#555d66;--line:#c9ced4;--accent:#1d4ed8;--ok:#17663a;--bad:#b3141c;--on-bad:#ffffff;--warn:#7a4d00;--band:#ffd84d;--on-band:#14110f;
+--font:"Pretendard Variable",Pretendard,sans-serif;--font-band:"Gowun Batang",serif;--mono:"JetBrains Mono",monospace;
+--t-xs:12px;--t-sm:13px;--t-md:15px;--t-lg:18px;--t-xl:24px;--t-band:28px;--w-regular:400;--w-bold:700;--lh-tight:1.35;--lh:1.55;
+--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;
+--r:4px;--b-1:1px;--b-2:2px;--b-3:3px;--hit:44px;--ico:1em;--ico-lg:28px;
+--w-page:1360px;--w-read:960px;--w-rowhead:80px;--w-cell:282px;--w-band-shot:340px;--w-shot:640px;--h-cellhead:30px;--h-top:56px;
+--hatch-gap:7px;--hatch-line:8px;--dot-r:1.2px;--dot-gap:9px;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111316;--panel:#1a1d21;--ink:#eceef0;--dim:#a6aeb8;--line:#3a4048;--accent:#8ab4ff;--ok:#6fd49a;--bad:#ff8a85;--on-bad:#1c0405;--warn:#f0bd5c;--band:#ffd84d;--on-band:#14110f;}}
+:root[data-capture]{color-scheme:light;--bg:#f4f5f6;--panel:#ffffff;--ink:#17191c;--dim:#555d66;--line:#c9ced4;--accent:#1d4ed8;--ok:#17663a;--bad:#b3141c;--on-bad:#ffffff;--warn:#7a4d00;--band:#ffd84d;--on-band:#14110f;}

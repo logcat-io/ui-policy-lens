@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GET /api/runs/{runId}",
+  "type": "object",
+  "required": ["schemaVersion", "runId", "fault", "status", "fixtureRevision", "buildSha", "createdAt", "cells"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "runId": { "type": "string", "minLength": 1 },
+    "fault": { "enum": ["none", "hidden-leak", "visible-leak", "false-lock"] },
+    "status": { "enum": ["queued", "running", "completed", "failed"] },
+    "fixtureRevision": { "type": "integer" },
+    "buildSha": { "type": "string", "minLength": 1 },
+    "oracleRevision": { "type": ["string", "null"] },
+    "createdAt": { "type": "string" },
+    "finishedAt": { "type": ["string", "null"] },
+    "cells": { "type": "array", "minItems": 16, "maxItems": 16, "items": { "$ref": "#/$defs/cell" } }
+  },
+  "$defs": {
+    "cell": {
+      "type": "object",
+      "required": ["cellId", "plan", "status", "reachable", "verdict"],
+      "properties": {
+        "cellId": { "type": "string" },
+        "plan": { "enum": ["Free", "Basic", "Pro", "Ultimate"] },
+        "status": { "enum": ["active", "past_due", "cancel_scheduled", "expired"] },
+        "reachable": { "type": "boolean" },
+        "reason": { "type": ["string", "null"] },
+        "verdict": { "enum": ["match", "mismatch", "unreachable", "uninspected", null] },
+        "subjectId": { "type": ["string", "null"] },
+        "subscriptionRevision": { "type": ["integer", "null"] },
+        "capturedAt": { "type": ["string", "null"] },
+        "screenshot": { "type": ["string", "null"] },
+        "evidence": {
+          "type": ["object", "null"],
+          "properties": {
+            "reason": { "type": "string" },
+            "differences": { "type": "array", "items": { "$ref": "#/$defs/difference" } }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "verdict": { "enum": ["match", "mismatch"] } } },
+          "then": { "required": ["screenshot"], "properties": { "screenshot": { "type": "string" } } }
+        }
+      ]
+    },
+    "difference": {
+      "type": "object",
+      "required": ["side", "resource", "expected", "actual"],
+      "properties": {
+        "side": { "enum": ["screen", "server"] },
+        "resource": { "enum": ["free", "paid", "video", "download", "advert", "notice"] }
+      }
+    }
+  }
+}

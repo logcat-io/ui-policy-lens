@@ -1,0 +1,18 @@
+{
+  "name": "ui-policy-lens",
+  "private": true,
+  "type": "module",
+  "workspaces": ["frontend", "runner"],
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces",
+    "test:browser": "npm run test:browser -w frontend",
+    "build": "npm run build -w frontend",
+    "runner": "npm run start -w runner",
+    "policy:check": "node cli/policy-check.ts",
+    "policy:measure": "node cli/measure.ts",
+    "test:runner": "npm run test -w runner",
+    "test:e2e": "npm run build && ./gradlew :backend:bootJar && npm run test:e2e -w runner",
+    "test:policy-transition": "npm run build && ./gradlew :backend:bootJar && npm run test:e2e -w runner -- transition"
+  }
+}

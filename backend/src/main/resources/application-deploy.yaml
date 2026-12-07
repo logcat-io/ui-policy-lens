@@ -1,0 +1,14 @@
+# 배포 profile. 시작 때 DeployGuard가 필수 값을 검사한다.
+server:
+  forward-headers-strategy: none
+  servlet:
+    session:
+      cookie:
+        secure: ${LENS_SECURE_COOKIE:true}
+lens:
+  enforce-hosts: true
+  security-headers: true
+  # E2에서 실제 HTTPS를 확인한 뒤 LENS_HSTS=true로 켠다(max-age=31536000).
+  hsts: ${LENS_HSTS:false}
+  # 내부 listener의 Host. 예: app:8061
+  internal-hosts: ${LENS_INTERNAL_HOSTS:}

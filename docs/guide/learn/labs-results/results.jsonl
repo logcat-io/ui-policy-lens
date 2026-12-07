@@ -1,0 +1,12 @@
+{"lab": "rate", "statuses": [200, 200, 200, 200, 200, 429], "reuse": 200, "spoofed_header_ignored": true}
+{"lab": "csrf", "no_origin": 403, "no_csrf": 403, "wrong_origin": 403, "valid": 200}
+{"lab": "leak", "fault": "none", "status": 200, "service": {"account": {"plan": "Basic", "status": "expired"}, "notice": {"kind": "resubscribe"}, "free": {"title": "무료 글", "body": "인덱스를 타지 않는 쿼리 읽는 법"}, "paid": {"access": "locked"}, "video": {"access": "locked"}, "download": {"access": "locked"}, "advert": "광고 · 기계식 키보드"}}
+{"lab": "token", "fault": "none", "replay_status": 404}
+{"lab": "leak", "fault": "hidden-leak", "status": 200, "service": {"account": {"plan": "Basic", "status": "expired"}, "notice": {"kind": "resubscribe"}, "free": {"title": "무료 글", "body": "인덱스를 타지 않는 쿼리 읽는 법"}, "paid": {"access": "locked", "body": "결제 API 호출은 트랜잭션 밖으로 빼고, 결과를 상태 컬럼에 남겨 다시 맞춘다."}, "video": {"access": "locked"}, "download": {"access": "locked"}, "advert": "광고 · 기계식 키보드"}}
+{"lab": "token", "fault": "hidden-leak", "replay_status": 404}
+{"lab": "kill", "before": {"null": 11, "match": 2, "unreachable": 3}, "after": {"uninspected": 11, "match": 2, "unreachable": 3}, "status": "failed", "seconds_after_stop": 96.1}
+{"lab": "cli", "fault": "none", "exit": 0, "counts": {"match": 13, "unreachable": 3}, "differences": []}
+{"lab": "cli", "fault": "hidden-leak", "exit": 1, "counts": {"match": 12, "unreachable": 3, "mismatch": 1}, "differences": [{"cellId": "basic-expired", "differences": [{"side": "server", "actual": true, "expected": false, "resource": "paid"}]}]}
+{"lab": "cli", "fault": "visible-leak", "exit": 1, "counts": {"match": 12, "unreachable": 3, "mismatch": 1}, "differences": [{"cellId": "basic-expired", "differences": [{"side": "screen", "actual": true, "expected": false, "resource": "paid"}, {"side": "server", "actual": true, "expected": false, "resource": "paid"}]}]}
+{"lab": "cli", "fault": "false-lock", "exit": 1, "counts": {"match": 12, "mismatch": 1, "unreachable": 3}, "differences": [{"cellId": "basic-active", "differences": [{"side": "screen", "actual": false, "expected": true, "resource": "paid"}]}]}
+{"lab": "cli-no-worker", "exit": 2, "error": "policy-check: run <run-id> still queued; is the runner up?"}

@@ -1,0 +1,44 @@
+# syntax=docker/dockerfile:1
+# 검사기 이미지. Playwright 이미지의 브라우저·시스템 라이브러리와 npm playwright 1.65.2를 맞춘다.
+ARG PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright:v1.65.2-noble@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5
+
+FROM ${PLAYWRIGHT_IMAGE} AS deps
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY runner/package.json runner/
+# runner의 운영 의존성(playwright)만 설치한다.
+RUN npm ci --omit=dev --workspace runner --include-workspace-root
+
+# 로컬 시험 도구(policy-check의 ajv 등)용. 배포 이미지에는 쓰지 않는다.
+FROM ${PLAYWRIGHT_IMAGE} AS deps-dev
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY runner/package.json runner/
+RUN npm ci --workspace runner --include-workspace-root
+
+FROM ${PLAYWRIGHT_IMAGE} AS runtime
+ARG BUILD_SHA=unknown
+WORKDIR /app
+ENV NODE_ENV=production LENS_BUILD_SHA=${BUILD_SHA} LENS_BROWSER_CHANNEL=chromium
+COPY --from=deps /app/node_modules node_modules
+COPY package.json ./
+COPY runner/package.json runner/
+COPY runner/src runner/src
+COPY contracts/policy-oracle.json contracts/policy-oracle.json
+USER pwuser
+WORKDIR /app/runner
+ENTRYPOINT ["node", "src/worker.ts"]
+
+# 로컬 TLS 시험 전용. 로컬 CA를 이 컨테이너의 Chromium 프로필(NSS)에만 신뢰시킨다. 배포 이미지에는 들어가지 않는다.
+FROM runtime AS local-tls
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends libnss3-tools && rm -rf /var/lib/apt/lists/*
+COPY e1/runner-entry.sh /usr/local/bin/runner-entry.sh
+COPY --from=deps-dev /app/node_modules /app/node_modules
+COPY e1/tools /app/e1
+COPY cli /app/cli
+COPY contracts /app/contracts
+RUN chmod +x /usr/local/bin/runner-entry.sh
+USER pwuser
+ENTRYPOINT ["/usr/local/bin/runner-entry.sh"]
+CMD ["node", "src/worker.ts"]

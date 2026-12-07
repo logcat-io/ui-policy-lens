@@ -1,0 +1,1 @@
+{"before":{"verdict":"mismatch","differences":[{"side":"server","resource":"paid","expected":false,"actual":true}]},"after":{"verdict":"mismatch","differences":[{"side":"screen","resource":"paid","expected":true,"actual":false}]}}

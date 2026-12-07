@@ -1,0 +1,75 @@
+# E1 운영형 로컬 compose. 전용 project name·volume. host에는 127.0.0.1:8060 하나만 연다.
+# 사용: e1/up.sh  (인증서·비밀 생성, 이미지 빌드, 기동)
+name: lens-e1
+services:
+  postgres:
+    image: postgres:19-alpine@sha256:cac45fb483caee3668946088a1c0532db89d5285c28dbfeac889b4068296e06f
+    environment:
+      POSTGRES_DB: lens_e1
+      POSTGRES_USER: lens
+      POSTGRES_PASSWORD: ${LENS_DB_PASSWORD:?run e1/up.sh}
+    volumes: [pgdata:/var/lib/postgresql]
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U lens -d lens_e1"]
+      interval: 2s
+      retries: 30
+  app:
+    image: lens-e1-app:local
+    init: true
+    depends_on:
+      postgres: { condition: service_healthy }
+    environment:
+      SPRING_PROFILES_ACTIVE: deploy,fault-injection
+      LENS_ADDRESS: 0.0.0.0
+      LENS_PORT: "8060"
+      LENS_INTERNAL_PORT: "8061"
+      LENS_INTERNAL_HOSTS: app:8061
+      LENS_PUBLIC_ORIGIN: https://lens.test:8060
+      LENS_SECURE_COOKIE: "true"
+      LENS_DB_URL: jdbc:postgresql://postgres:5432/lens_e1
+      LENS_DB_USER: lens
+      LENS_DB_PASSWORD: ${LENS_DB_PASSWORD:?}
+      LENS_RUNNER_KEY: ${LENS_RUNNER_KEY:?}
+      LENS_TRUSTED_PROXY_CIDRS: ${LENS_TRUSTED_PROXY_CIDRS:-}
+      LENS_MAX_VISITORS: "200"
+      SERVER_SSL_ENABLED: "true"
+      SERVER_SSL_CERTIFICATE: /certs/lens.crt
+      SERVER_SSL_CERTIFICATE_PRIVATE_KEY: /certs/lens.key
+      LENS_TIMING_LOG: ${LENS_TIMING_LOG:-}
+      LENS_HSTS: ${LENS_HSTS:-false}
+    volumes: [./certs:/certs:ro, ./out:/out]
+    ports: ["127.0.0.1:8060:8060"]
+    networks:
+      public: { aliases: [lens.test] }
+      control: {}
+      data: {}
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8061'"]
+      interval: 3s
+      retries: 40
+    mem_limit: 1g
+    cpus: 1.0
+  runner:
+    image: lens-e1-runner:local
+    init: true
+    shm_size: 1gb
+    depends_on:
+      app: { condition: service_healthy }
+    environment:
+      LENS_INTERNAL_BASE_URL: http://app:8061
+      LENS_SERVICE_BASE_URL: https://lens.test:8060
+      LENS_RUNNER_KEY: ${LENS_RUNNER_KEY:?}
+      LENS_BROWSER_CHANNEL: chromium
+      NODE_EXTRA_CA_CERTS: /certs/ca.crt
+      LENS_WORKER_TIMING_LOG: ${LENS_WORKER_TIMING_LOG:-}
+    volumes: [./certs/ca.crt:/certs/ca.crt:ro, ./out:/out]
+    networks: [public, control]
+    mem_limit: 2g
+    cpus: 2.0
+networks:
+  public: {}
+  control: { internal: true }
+  data: { internal: true }
+volumes:
+  pgdata: {}
