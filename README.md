@@ -131,4 +131,15 @@ docker compose -f e1/compose.yaml --env-file e1/.env exec -T runner \
 - 보안 헤더(CSP 등)는 앱이 처리한 응답에 붙는다. Tomcat이 앱에 닿기 전 parser 단계에서 거부한 일부 malformed 요청의 400에는 없다. 본문이 없는 응답이다.
 - 시간 측정은 arm64 컨테이너 결과다. x86이나 공개 네트워크 왕복의 값이 아니다.
 
-학습용 해설은 [docs/guide/learn/README.md](docs/guide/learn/README.md)에 있다.
+## 학습 문서
+
+이 프로젝트를 처음 보는 개발자를 위한 해설을 HTML 한 파일로 묶었다: [docs/guide/ui-policy-lens-guide.html](docs/guide/ui-policy-lens-guide.html). 구독 상태 하나가 권한 계산, API 요청과 응답, 화면, 검사기 판정까지 이어지는 과정을 실제 코드와 응답 원문으로 따라간다. 외부 리소스를 불러오지 않아 파일 하나만 있으면 열린다.
+
+GitHub에서 이 파일을 열면 HTML 소스가 보인다. 파일을 받아 브라우저로 연다.
+
+```sh
+curl -LO https://raw.githubusercontent.com/logcat-io/ui-policy-lens/main/docs/guide/ui-policy-lens-guide.html
+open ui-policy-lens-guide.html   # macOS. Linux는 xdg-open
+```
+
+저장소를 clone했다면 `docs/guide/ui-policy-lens-guide.html`을 브라우저로 바로 열면 된다. 코드 따라 읽기와 실습을 Markdown으로 나눈 해설은 [docs/guide/learn/README.md](docs/guide/learn/README.md)에 있다.
